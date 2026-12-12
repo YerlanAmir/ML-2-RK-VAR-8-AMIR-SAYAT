@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt ruff
+      - name: Lint
+        run: ruff check app monitoring tests
+      - name: Test
+        run: pytest -q
+  build:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t campus-fingerprints:${{ github.sha }} .
+      - name: Smoke test container
+        run: |
+          docker run -d -p 8000:8000 --name api campus-fingerprints:${{ github.sha }}
+          sleep 8
+          curl -f http://localhost:8000/health
