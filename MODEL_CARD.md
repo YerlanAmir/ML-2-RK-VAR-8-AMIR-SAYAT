@@ -19,14 +19,14 @@ HistGradientBoosting on 14 behaviour features from the first 60 days (VLE clicks
 - Deprived areas (IMD 0–30%): DP +0.087 [95% CI +0.066, +0.109]; FPR +0.023 [95% CI -0.000, +0.047]
 - Disabled: DP +0.118 [95% CI +0.084, +0.155]; FPR +0.063 [95% CI +0.023, +0.104]
 - Age 35+: DP -0.087 [95% CI -0.109, -0.065]
-- Proxy: deprivation is predictable from behaviour alone (AUC 0.51); strongest single proxy: `mean_score`.
+- Proxy check (folds roughly follow modules): behaviour alone predicts deprivation with AUC 0.51 (0.5 = no information), behaviour + region with AUC 0.63; strongest single proxy: `mean_score` (AUC 0.57).
 - Mitigation tested: group thresholds that equalise FPR (accuracy 0.771 vs 0.772); reweighing.
 
 ## Known risks
 1. **Self-fulfilling label:** simulation shows that if a label discourages students (δ = +0.3) it creates about 1.2 pp extra failures while *appearing* more accurate.
 2. Historical outcomes encode structural disadvantage; the model reproduces it through proxies.
 3. Distribution shift (new LMS, new cohort, economic shock): monitored with PSI / KS, see README.
-4. Synthetic-data release: DCR check only, **no formal differential privacy**.
+4. Synthetic-data release: DCR check only, **no formal differential privacy**; the VAE produced on average 1.8 exact copies of training records (likely identical zero-activity profiles), the WGAN-GP none.
 
 ## Would I sign this card?
 Yes, **for group-level planning only**, and only with a randomised pilot that measures the effect of any intervention (δ) before scale-up. No, for any individual-level use.
